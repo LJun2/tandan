@@ -1,0 +1,174 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="theme-color" content="#0f766e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="谈单助手">
+<title>谈单助手 · 木兰羽毛球</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='78' font-size='80'>🏸</text></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <div class="logo">🏸</div>
+      <div>
+        <h1>谈单助手</h1>
+        <p>小卢教练 · 木兰羽毛球</p>
+      </div>
+      <div class="spacer"></div>
+      <button class="btn ghost no-print" id="pipBtn" title="悬浮小窗（电脑）" style="padding:6px 9px;font-size:15px">🪟</button>
+      <button class="btn ghost no-print" id="themeBtn" title="夜间模式" style="padding:6px 9px;font-size:15px">🌙</button>
+    </div>
+
+    <div class="searchbox" id="searchbox">
+      <span class="ico">🔍</span>
+      <input id="q" type="text" autocomplete="off" enterkeyhint="search"
+             placeholder="家长说了什么？例：太贵了 / 再考虑考虑">
+      <button class="mic" id="micBtn" title="说话输入">🎤</button>
+      <button class="clr" id="clr">×</button>
+    </div>
+
+    <nav class="tabs" id="tabs">
+      <button data-tab="rescue" class="on">🚑 急救</button>
+      <button data-tab="price">💰 价格</button>
+      <button data-tab="lib">📚 话术</button>
+      <button data-tab="sop">🎯 流程</button>
+      <button data-tab="mine">⚙️ 我的</button>
+    </nav>
+  </div>
+</header>
+
+<div class="app">
+
+  <!-- ================= 急救 ================= -->
+  <section class="tab on" id="tab-rescue">
+
+    <div class="aibox" id="aiBox">
+      <div class="aihead">
+        <span class="ailogo">✨</span>
+        <div class="ait">
+          <b>AI 帮我想怎么回</b>
+          <span id="aiHint">家长说的话，AI 给你 3 个能直接念的版本</span>
+        </div>
+        <button class="btn primary" id="aiAsk">生成</button>
+      </div>
+      <div id="aiOut"></div>
+    </div>
+
+    <div class="sec-title">先点一句家长的常见话</div>
+    <div class="chips" id="chips"></div>
+
+    <div class="sec-title">万能四步（记不住别的，就记这个）</div>
+    <div class="formula" id="formula"></div>
+
+    <div class="sec-title" id="resultTitle">匹配结果</div>
+    <div id="result"></div>
+  </section>
+
+  <!-- ================= 价格 ================= -->
+  <section class="tab" id="tab-price">
+    <div id="priceWrap"></div>
+  </section>
+
+  <!-- ================= 话术库 ================= -->
+  <section class="tab" id="tab-lib">
+    <div class="sec-title">按类型筛选</div>
+    <div class="chips" id="catbar"></div>
+    <div class="sec-title" id="libTitle">全部场景</div>
+    <div id="liblist"></div>
+  </section>
+
+  <!-- ================= 流程 ================= -->
+  <section class="tab" id="tab-sop">
+    <div class="sec-title">谈单七步（点开看每步怎么说）</div>
+    <div id="sop"></div>
+
+    <div class="sec-title">逼单工具箱 · 13 个收尾句式</div>
+    <div id="closing"></div>
+
+    <div class="sec-title">没成交，怎么跟进</div>
+    <div id="followup"></div>
+
+    <div class="sec-title">教练心态五条</div>
+    <div id="principles"></div>
+  </section>
+
+  <!-- ================= 我的 ================= -->
+  <section class="tab" id="tab-mine">
+    <div class="sec-title">装到手机主屏幕</div>
+    <div class="card" id="installBox"></div>
+
+    <div class="sec-title">AI 设置（填一次，以后点「生成」就能用）</div>
+    <div class="card" id="aiCard">
+      <div class="field"><label>API 地址</label><input id="aiBase" placeholder="https://api.deepseek.com"></div>
+      <div class="field"><label>API Key（sk- 开头）</label><input id="aiKey" type="password" placeholder="sk-..."></div>
+      <div class="field"><label>模型名</label><input id="aiModel" placeholder="deepseek-chat"></div>
+      <div class="row-btns">
+        <button class="btn" id="aiTest">测试连接</button>
+        <button class="btn ghost" id="aiClear">清空 Key</button>
+      </div>
+      <div class="note" style="margin-top:10px">
+        Key 只存在你自己这台设备的浏览器里，不会发给任何人，也不会上传。<br>
+        没有 Key 也能用：点「生成」会给你一段提示词，粘到 DeepSeek / 豆包 / 微信 AI 里一样出结果。
+      </div>
+    </div>
+
+    <div class="sec-title">我的课程信息（改一次，全站话术自动替换）</div>
+    <div id="settingsForm"></div>
+    <div class="row-btns" style="margin-bottom:8px">
+      <button class="btn primary" id="saveSet">保存</button>
+      <button class="btn ghost" id="resetSet">恢复默认</button>
+    </div>
+
+    <div class="sec-title">⭐ 我收藏的话术</div>
+    <div id="favs"></div>
+
+    <div class="sec-title">✍️ 我自己加的话术</div>
+    <div id="customs"></div>
+    <div class="card">
+      <div class="field"><label>场景标题</label><input id="cTitle" placeholder="例：家长说「等孩子考完试再说」"></div>
+      <div class="field"><label>家长可能说的话（逗号分隔）</label><input id="cQuotes" placeholder="考完试再说，等放假"></div>
+      <div class="field"><label>我的回答</label><textarea id="cText" placeholder="把你实际用过、效果不错的话写在这里"></textarea></div>
+      <div class="row-btns">
+        <button class="btn primary" id="addCustom">添加</button>
+      </div>
+    </div>
+
+    <div class="sec-title">备份 / 打印</div>
+    <div class="row-btns">
+      <button class="btn" id="exportBtn">导出备份</button>
+      <button class="btn" id="importBtn">导入备份</button>
+      <button class="btn" id="printBtn">打印话术手册</button>
+    </div>
+    <input type="file" id="importFile" accept=".json" style="display:none">
+    <div class="note" style="margin-top:10px">
+      全部数据都在你自己的设备里，不联网也能用。
+    </div>
+  </section>
+
+</div>
+
+<!-- 悬浮小窗内容（会被移进画中画窗口，所以样式要简单） -->
+<div id="pipPanel" style="display:none">
+  <div class="pip-in">
+    <input id="pipInput" placeholder="家长说了什么？" autocomplete="off">
+    <button id="pipMic" title="说话">🎤</button>
+  </div>
+  <div id="pipBody" class="pip-body"></div>
+</div>
+
+<div id="toast"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
+
